@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guardrail-eval"
+version = "0.1.0"
+description = "Deterministic evaluation of LLM applications against prompt injection, system prompt leakage and tool hijacking"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Saqib Nazir" }]
+keywords = ["llm", "ai-security", "prompt-injection", "red-teaming", "owasp"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+guardrail-eval = "guardrail_eval.cli:main"
+
+[tool.setuptools]
+packages = ["guardrail_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
